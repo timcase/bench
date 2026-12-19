@@ -1,0 +1,81 @@
+faces:
+  Akzidenz Grotesk:
+    fallback: neo-grotesque
+    static: yes
+    fake italic: blocked
+
+scale mobile: 14px 1.333
+scale: 22px 1.333
+
+steps: -2 +5
+
+tier: default
+
+styles:
+  Display L:
+    step: +5
+    weight: 700
+    lineheight: 1
+    letterspacing: -0.03
+    muted: no
+
+  Display M:
+    step: +4
+    weight: 700
+    lineheight: 1
+    letterspacing: -0.03
+    muted: no
+
+  Headline L:
+    step: +3
+    weight: 700
+    lineheight: 1.1
+    letterspacing: -0.025
+    muted: no
+
+  Headline M:
+    step: +2
+    weight: 700
+    lineheight: 1.1
+    letterspacing: -0.025
+    muted: no
+
+  Headline S:
+    step: +1
+    weight: 700
+    lineheight: 1.1
+    letterspacing: -0.02
+    muted: no
+
+  Body M:
+    step: 0
+    weight: 500
+    lineheight: 1.25
+    letterspacing: -0.02
+    muted: no
+
+  Body S:
+    step: -1
+    weight: 500
+    lineheight: 1.25
+    letterspacing: -0.02
+    muted: no
+
+  Label M:
+    step: -1
+    weight: 500
+    lineheight: 1.2
+    letterspacing: -0.01
+    muted: no
+
+  Label S:
+    step: -2
+    weight: 500
+    lineheight: 1.2
+    letterspacing: -0.01
+    muted: no
+
+minimum size: ok
+
+numerals: proportional
+bold: 700

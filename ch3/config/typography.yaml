@@ -1,0 +1,48 @@
+faces:
+  Akzidenz Grotesk:
+    fallback: neo-grotesque
+    static: yes
+    fake italic: blocked
+
+scale mobile: 16px 1.3333
+scale: 26px 1.3333
+
+steps: -2 +2
+
+tier: minimum
+
+styles:
+  Headline L:
+    step: +2
+    weight: 700
+    lineheight: 1.22
+    letterspacing: -0.025
+
+  Headline M:
+    step: +1
+    weight: 700
+    lineheight: 1.22
+    letterspacing: -0.025
+
+  Body M:
+    step: 0
+    weight: 700
+    lineheight: 1.4
+    letterspacing: -0.01
+
+  Body S:
+    step: -1
+    weight: 700
+    lineheight: 1.4
+    letterspacing: -0.01
+
+  Label M:
+    step: -2
+    weight: 700
+    lineheight: 1.4
+    letterspacing: 0
+
+minimum size: ok
+
+numerals: proportional
+bold: 700

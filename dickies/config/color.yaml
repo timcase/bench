@@ -1,0 +1,16 @@
+colors:
+  - cyan: "#0089BF"
+  - indigo: "#201050"
+  - forest: "#004C29"
+  - ink: "#02091C"
+  - petrol: "#004263"
+
+white: "#F5F5F5"
+black: "#080808"
+
+roles:
+  primary: cyan
+  accent: indigo
+  highlight: petrol
+
+categories: [cyan, indigo, forest, ink, petrol]

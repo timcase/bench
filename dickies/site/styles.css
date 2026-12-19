@@ -1,0 +1,78 @@
+/* Styles for this page, built only from the system's tokens, so a
+   config save restyles them. */
+
+body {
+  --background: var(--white);
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+
+main {
+}
+
+.center {
+  box-sizing: content-box;
+  margin-inline: auto;
+  max-inline-size: var(--page-width);
+}
+
+.poster {
+  background-color: var(--primary);
+  container-type: inline-size;
+  display: grid;
+  aspect-ratio: 3/ 4;
+  margin-inline: auto;
+  overflow: hidden;
+  /* Width is the smaller of the screen width and 3:4 of its height,
+     so every cqw unit inside scales with the poster. The min-height
+     makes a phone-shaped screen fill edge to edge, while a wide
+     window still gets an exact 3:4 poster. */
+  width: min(100%, 75dvh);
+  min-height: 100dvh;
+}
+
+.details {
+  padding-top: 5cqw;
+  /* Fluid: a fixed floor plus a share of the poster width, so text
+     stays readable on small posters and grows on large ones. */
+  font-size: clamp(1rem, 0.5rem + 1.3cqw, 1.5rem);
+  font-weight: 600;
+  padding-left: 8cqw;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+  display: grid;
+  /* The 9em floor keeps the first column wide enough for its text. */
+  grid-template-columns: max(25cqw, 9em) 1fr;
+}
+
+.bands {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-family: var(--display-m-family);
+  line-height: 0.91;
+  text-wrap: balance;
+  padding-bottom: 5cqw;
+}
+
+.bands div {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 28cqw;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.bands div:nth-child(1) {
+  color: var(--color-indigo-base);
+}
+.bands div:nth-child(2) {
+  color: var(--color-forest-base);
+}
+.bands div:nth-child(3) {
+  color: var(--color-ink-base);
+}
+.bands div:nth-child(4) {
+  color: var(--color-petrol-base);
+}

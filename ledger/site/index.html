@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote</title>
+<!-- This page is shared, byte for byte, by ledger and carnival. Every
+     difference between the two comes from config/. It uses only the
+     five type styles every tier has: headline-l, headline-m, body-m,
+     body-s and label-m. -->
+<link rel="stylesheet" href="stylesheets/system.css">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="center-page-1 cluster-between-2 box-1">
+    <a class="wordmark headline-m" href="#">Fieldnote</a>
+    <nav class="cluster-2 label-m" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#log">Log</a>
+    </nav>
+    <div class="cluster-1">
+      <button class="button ghost square" type="button"
+        aria-label="Search">
+        <svg class="icon standalone" aria-hidden="true">
+          <use href="stylesheets/icons/icons.svg#search"></use></svg>
+      </button>
+      <button class="button ghost label-m" type="button" id="theme">
+        Theme: system</button>
+      <a class="button primary label-m" href="#start">Start free</a>
+    </div>
+  </div>
+</header>
+
+<main class="center-page-1 stack-5">
+
+  <section class="hero pattern box-3 stack-3">
+    <p class="label-m">A shared logbook for small teams</p>
+    <h1 class="headline-l">Write down what happened, while it still
+      matters.</h1>
+    <p class="body-m">Fieldnote keeps one running log for your crew:
+      site visits, fixes, sightings, decisions. Everyone adds a line,
+      everyone can find it later.</p>
+    <div class="cluster-1">
+      <a class="button primary label-m with-icon" href="#start"><svg
+        class="icon" aria-hidden="true"><use
+        href="stylesheets/icons/icons.svg#plus"></use></svg>New
+        entry</a>
+      <button class="button secondary label-m" type="button"
+        data-open="tour">Take the tour</button>
+    </div>
+  </section>
+
+  <section id="features" class="stack-3">
+    <h2 class="headline-m">Everything in one log</h2>
+    <div class="grid-2">
+      <article class="card box-3 stack-1" style="--i: 0">
+        <p class="label-m with-icon"><svg class="icon"
+          aria-hidden="true"><use
+          href="stylesheets/icons/icons.svg#edit"></use></svg>Quick
+          entries</p>
+        <p class="body-s">One line is enough. Add photos, places and
+          tags when you have them.</p>
+      </article>
+      <article class="card box-3 stack-1" style="--i: 1">
+        <p class="label-m with-icon"><svg class="icon"
+          aria-hidden="true"><use
+          href="stylesheets/icons/icons.svg#map"></use></svg>Where it
+          happened</p>
+        <p class="body-s">Pin an entry to a site and see every visit
+          to it on one page.</p>
+      </article>
+      <article class="card box-3 stack-1" style="--i: 2">
+        <p class="label-m with-icon"><svg class="icon"
+          aria-hidden="true"><use
+          href="stylesheets/icons/icons.svg#filter"></use></svg>Find
+          anything</p>
+        <p class="body-s">Filter by person, site, tag or date. Export
+          what you find as a spreadsheet.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="pricing" class="stack-3">
+    <h2 class="headline-m">Pick a plan</h2>
+    <fieldset class="plans">
+      <legend class="visually-hidden">Plan</legend>
+      <div class="switcher-2">
+        <label class="plan box-3 stack-1">
+          <input type="radio" name="plan" value="solo">
+          <span class="label-m">Solo</span>
+          <span class="headline-l">$0</span>
+          <span class="body-s">One person, unlimited entries.</span>
+        </label>
+        <label class="plan box-3 stack-1">
+          <input type="radio" name="plan" value="crew" checked>
+          <span class="label-m">Crew</span>
+          <span class="headline-l">$12</span>
+          <span class="body-s">Up to ten people, shared sites.</span>
+        </label>
+        <label class="plan box-3 stack-1">
+          <input type="radio" name="plan" value="outfit">
+          <span class="label-m">Outfit</span>
+          <span class="headline-l">$48</span>
+          <span class="body-s">Any size, exports and an audit
+            trail.</span>
+        </label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section id="log" class="sidebar-start-3">
+    <form id="start" class="card box-3 stack-2" action="#">
+      <h2 class="headline-m">New entry</h2>
+      <label class="stack-00">
+        <span class="label-m">What happened</span>
+        <input class="body-m" type="text" name="what"
+          placeholder="Replaced the pump seal">
+      </label>
+      <label class="stack-00">
+        <span class="label-m">Site</span>
+        <select class="body-m" name="site">
+          <option>North yard</option>
+          <option>River station</option>
+          <option>Depot</option>
+        </select>
+      </label>
+      <label class="check body-s">
+        <input type="checkbox" name="notify" checked>
+        Tell the crew
+      </label>
+      <div class="cluster-1">
+        <button class="button primary label-m" type="submit">Add to
+          log</button>
+        <button class="button ghost label-m" type="reset">Clear</button>
+      </div>
+    </form>
+
+    <div class="card box-3 stack-2">
+      <div class="cluster-between-1">
+        <h2 class="headline-m">This week</h2>
+        <button class="button secondary label-m with-icon"
+          type="button"><svg class="icon" aria-hidden="true"><use
+          href="stylesheets/icons/icons.svg#download"></use></svg>Export
+          </button>
+      </div>
+      <div class="table-wrap">
+        <table class="body-s">
+          <thead class="label-m">
+            <tr><th>Entry</th><th>Site</th><th>Status</th>
+              <th class="num">Hours</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Replaced the pump seal</td>
+              <td><span class="tag c1">North yard</span></td>
+              <td><span class="badge ok">Done</span></td>
+              <td class="num">3.5</td></tr>
+            <tr><td>Fence down by the gate</td>
+              <td><span class="tag c2">River station</span></td>
+              <td><span class="badge warn">Waiting</span></td>
+              <td class="num">1.0</td></tr>
+            <tr><td>Generator won't start</td>
+              <td><span class="tag c1">North yard</span></td>
+              <td><span class="badge bad">Blocked</span></td>
+              <td class="num">12.25</td></tr>
+            <tr><td>Quarterly walk-round</td>
+              <td><span class="tag c2">Depot</span></td>
+              <td><span class="badge info">Planned</span></td>
+              <td class="num">0.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="alert box-2" role="status">
+      <svg class="icon standalone" aria-hidden="true">
+        <use href="stylesheets/icons/icons.svg#bell"></use></svg>
+      <div class="stack-000">
+        <p class="label-m">Sync paused</p>
+        <p class="body-s">Two entries are waiting for a connection.
+          They will upload on their own.</p>
+      </div>
+    </div>
+    <div class="card empty pattern box-3 stack-1">
+      <p class="label-m with-icon"><svg class="icon"
+        aria-hidden="true"><use
+        href="stylesheets/icons/icons.svg#star"></use></svg>No
+        starred entries yet</p>
+      <p class="body-s">Star an entry to keep it at the top of the
+        log.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="center-page-1 cluster-between-2 box-2 body-s">
+    <span>Fieldnote is a made-up product for a design test.</span>
+    <span class="cluster-2 label-m">
+      <a href="system/">The design system</a>
+      <a href="#">Back to top</a>
+    </span>
+  </div>
+</footer>
+
+<dialog id="tour" class="box-3" aria-labelledby="tour-title">
+  <div class="stack-2">
+    <h2 id="tour-title" class="headline-m">Three things to try</h2>
+    <ol class="stack-1 body-m">
+      <li>Add an entry from your phone on site.</li>
+      <li>Pin it to a place.</li>
+      <li>Filter the log by that place.</li>
+    </ol>
+    <div class="cluster-end-1">
+      <button class="button secondary label-m" type="button"
+        data-close>Later</button>
+      <button class="button primary label-m" type="button"
+        data-close>Got it</button>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>

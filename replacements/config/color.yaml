@@ -1,0 +1,14 @@
+colors:
+  - cyan: "#00A3E0"
+  - scarlet: "#EE1B24"
+  - yellow: "#FED504"
+
+white: "#DEE2D7"
+black: "#000112"
+
+roles:
+  primary: cyan fixed
+  secondary: scarlet fixed
+  accent: yellow fixed
+
+categories: [cyan, scarlet, yellow]

@@ -1,0 +1,70 @@
+faces:
+  Berthold Akzidenz Grotesk:
+    fallback: neo-grotesque
+    fake italic: blocked
+
+scale mobile: 14px 1.3333
+scale: 16px 1.3333
+
+steps: -2 +7
+
+tier: default
+
+styles:
+  Display L:
+    step: +6
+    weight: 500
+    lineheight: 1
+    letterspacing: -0.035
+
+  Display M:
+    step: +5
+    weight: 500
+    lineheight: 1
+    letterspacing: -0.035
+
+  Headline L:
+    step: +4
+    weight: 500
+    lineheight: 1.1
+    letterspacing: -0.025
+
+  Headline M:
+    step: +3
+    weight: 500
+    lineheight: 1.1
+    letterspacing: -0.025
+
+  Headline S:
+    step: +2
+    weight: 500
+    lineheight: 1.1
+    letterspacing: -0.025
+
+  Body M:
+    step: 0
+    weight: 500
+    lineheight: 1.25
+    letterspacing: 0
+
+  Body S:
+    step: -1
+    weight: 500
+    lineheight: 1.25
+    letterspacing: 0
+
+  Label M:
+    step: -1
+    weight: 500
+    lineheight: 1.2
+    letterspacing: 0
+
+  Label S:
+    step: -2
+    weight: 500
+    lineheight: 1.2
+    letterspacing: 0
+
+minimum size: ok
+
+numerals: proportional

@@ -1,0 +1,412 @@
+/* Fieldnote's own styles, shared by ledger and carnival. Built only
+   from the system's tokens: no literal colours, sizes, radii, widths
+   or durations, so each project's config/ decides how it looks. */
+
+/* Page ---------------------------------------------------------- */
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+
+a {
+  color: var(--link);
+}
+a:hover {
+  color: var(--link-hover);
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Inline children of stacks still take their gap. */
+.plan > span,
+label[class^="stack"] > span {
+  display: block;
+}
+
+/* Header and footer ---------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--layer-sticky);
+  background: var(--background);
+  border-block-end: var(--border-width-divider) solid var(--border);
+  transition: box-shadow var(--duration-fast) var(--ease-enter);
+}
+.site-header.scrolled {
+  background: var(--raised-surface);
+  box-shadow: var(--raised-shadow);
+}
+.site-header > div,
+.site-footer > div {
+  align-items: center;
+}
+.wordmark {
+  color: var(--text);
+  text-decoration: none;
+}
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+nav a:hover {
+  color: var(--text);
+}
+
+main {
+  padding-block: var(--space-4) var(--space-5);
+}
+
+.site-footer {
+  border-block-start: var(--border-width-divider) solid var(--border);
+  color: var(--text-muted);
+}
+
+/* Buttons --------------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-detail-2);
+  min-block-size: var(--control-height);
+  padding-inline: var(--space-1);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-control);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-enter),
+    color var(--duration-fast) var(--ease-enter),
+    scale var(--duration-fast-move) var(--ease-pop);
+}
+.button:active {
+  scale: var(--motion-press-scale);
+  transition-duration: var(--duration-fast-exit);
+  transition-timing-function: var(--ease-exit);
+}
+.button.square {
+  inline-size: var(--control-height);
+  padding: 0;
+}
+.button.primary {
+  background: var(--primary);
+  border-color: var(--primary-border);
+  color: var(--on-primary);
+}
+.button.primary:hover {
+  background: color-mix(in oklab, var(--primary), var(--text) 15%);
+  color: var(--on-primary);
+}
+.button.secondary {
+  background: var(--background);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.button.secondary:hover {
+  background: var(--surface-1);
+}
+.button.ghost {
+  background: transparent;
+  color: var(--text);
+}
+.button.ghost:hover {
+  background: var(--surface-2);
+}
+
+/* Hero ------------------------------------------------------------ */
+
+.hero {
+  background: var(--primary-surface);
+  border: var(--border-width) solid var(--primary-border);
+  border-radius: var(--radius-container);
+}
+.hero > p:first-child {
+  color: var(--primary-text);
+}
+
+/* Cards ----------------------------------------------------------- */
+
+.card,
+.plan {
+  background: var(--resting-surface);
+  border: var(--border-width) solid var(--resting-border);
+  border-radius: var(--radius-container);
+  box-shadow: var(--resting-shadow);
+}
+
+#features .card {
+  animation: arrive var(--duration-mid-move) var(--ease-pop) backwards;
+  animation-delay: calc(var(--i) * var(--stagger));
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-distance-far);
+    scale: var(--motion-scale);
+  }
+}
+
+p.with-icon .icon {
+  color: var(--accent-text);
+}
+
+/* Plans: clickable, so they rise on hover and press when held. */
+
+.plans {
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.plan {
+  position: relative;
+  cursor: pointer;
+  transition:
+    translate var(--duration-fast) var(--ease-enter),
+    box-shadow var(--duration-fast) var(--ease-enter),
+    background-color var(--duration-fast) var(--ease-enter);
+}
+.plan input {
+  position: absolute;
+  opacity: 0;
+}
+.plan:hover {
+  background: var(--raised-surface);
+  box-shadow: var(--raised-shadow);
+  translate: var(--raised-shift);
+}
+.plan:active {
+  background: var(--pressed-surface);
+  box-shadow: var(--pressed-shadow);
+  translate: var(--pressed-shift);
+}
+.plan:has(:checked) {
+  box-shadow:
+    inset 0 0 0 calc(var(--border-width-emphasis) - var(--border-width))
+      var(--primary),
+    var(--selected-shadow);
+  border-color: var(--primary);
+  translate: var(--selected-shift);
+}
+.plan:has(:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+.plan > .label-m {
+  color: var(--text-muted);
+}
+.plan:has(:checked) > .label-m {
+  color: var(--primary-text);
+}
+
+/* Form ------------------------------------------------------------ */
+
+input[type="text"],
+select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--control-height);
+  padding-inline: var(--space-0);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--background);
+  color: var(--text);
+}
+input::placeholder {
+  color: var(--text-muted);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-detail-3);
+}
+.check input {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+/* Table ----------------------------------------------------------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+th {
+  text-align: start;
+  color: var(--text-muted);
+}
+th,
+td {
+  padding: var(--space-00) var(--space-0) var(--space-00) 0;
+  border-block-end: var(--border-width-divider) solid var(--border);
+}
+/* base.css wraps anywhere; cells keep whole words and the table
+   scrolls sideways in .table-wrap instead. */
+td {
+  overflow-wrap: normal;
+}
+th,
+.num,
+.tag,
+.badge {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.num {
+  text-align: end;
+  padding-inline-end: 0;
+}
+tbody tr {
+  transition: background-color var(--duration-fast) var(--ease-enter);
+}
+tbody tr:hover {
+  background: var(--surface-1);
+}
+
+.tag,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-detail-2);
+  padding: var(--space-detail-1) var(--space-detail-3);
+  border-radius: var(--radius-detail);
+}
+.tag {
+  border: var(--border-width-divider) solid var(--border);
+}
+.tag::before {
+  content: "";
+  inline-size: var(--space-detail-3);
+  block-size: var(--space-detail-3);
+  border-radius: var(--radius-round);
+  background: var(--c);
+}
+.c1 { --c: var(--category-1); }
+.c2 { --c: var(--category-2); }
+
+.badge {
+  border: var(--border-width-divider) solid;
+}
+.ok {
+  background: var(--success-surface);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+.warn {
+  background: var(--warning-surface);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+.bad {
+  background: var(--error-surface);
+  border-color: var(--error-border);
+  color: var(--error-text);
+}
+.info {
+  background: var(--info-surface);
+  border-color: var(--info-border);
+  color: var(--info-text);
+}
+
+/* Alert and empty state ------------------------------------------- */
+
+.alert {
+  display: flex;
+  align-items: start;
+  gap: var(--space-1);
+  background: var(--warning-surface);
+  border: var(--border-width) solid var(--warning-border);
+  border-radius: var(--radius-container);
+}
+.alert > .icon {
+  color: var(--warning-text);
+}
+.alert .label-m {
+  color: var(--warning-text);
+}
+
+.empty {
+  background: var(--surface-1);
+  border-style: dashed;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+/* Dialog ------------------------------------------------------------ */
+
+dialog {
+  max-inline-size: min(var(--measure), 90vw);
+  margin: auto;
+  background: var(--overlay-surface);
+  border: var(--border-width) solid var(--overlay-border);
+  border-radius: var(--radius-container);
+  box-shadow: var(--overlay-shadow);
+  color: var(--text);
+  opacity: 0;
+  translate: 0 var(--motion-distance-far);
+  scale: var(--motion-scale);
+  transition:
+    opacity var(--duration-mid-exit) var(--ease-exit),
+    translate var(--duration-mid-exit) var(--ease-exit),
+    scale var(--duration-mid-exit) var(--ease-exit),
+    display var(--duration-mid-exit) allow-discrete,
+    overlay var(--duration-mid-exit) allow-discrete;
+}
+dialog[open] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    opacity var(--duration-mid) var(--ease-enter),
+    translate var(--duration-mid-move) var(--ease-pop),
+    scale var(--duration-mid-move) var(--ease-pop),
+    display var(--duration-mid) allow-discrete,
+    overlay var(--duration-mid) allow-discrete;
+}
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    translate: 0 var(--motion-distance-far);
+    scale: var(--motion-scale);
+  }
+}
+dialog::backdrop {
+  background: var(--scrim);
+}
+dialog ol {
+  margin: 0;
+  padding-inline-start: var(--space-2);
+}
+
+/* Reduced motion keeps fades and removes travel (motion's rule). */
+@media (prefers-reduced-motion: reduce) {
+  .plan:hover,
+  .plan:active,
+  .plan:has(:checked) {
+    translate: none;
+  }
+  .button:active {
+    scale: none;
+  }
+}

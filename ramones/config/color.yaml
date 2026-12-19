@@ -1,0 +1,10 @@
+colors:
+  - vermilion: "#F2531B"
+
+white: "#E5E1CB"
+black: "#050513"
+
+roles:
+  primary: vermilion fixed
+
+categories: [vermilion]

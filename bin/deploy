@@ -1,0 +1,19 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Build the design-bench gallery, then deploy the site to Vercel production.
+# Runs from the project root no matter where the script is invoked.
+
+ROOT = File.expand_path("..", __dir__)
+
+COMMANDS = [
+  ["verdant/node_modules/.bin/design-bench", "gallery"],
+  ["vercel", "--prod", "--yes"]
+].freeze
+
+Dir.chdir(ROOT)
+
+COMMANDS.each do |cmd|
+  puts "==> #{cmd.join(' ')}"
+  system(*cmd) or abort "Failed: #{cmd.join(' ')}"
+end

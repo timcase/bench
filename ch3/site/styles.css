@@ -1,0 +1,91 @@
+/* Styles for this page, built only from the system's tokens, so a
+   config save restyles them. */
+
+body {
+  --background: #f6f7f3;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+
+.center-page {
+  max-inline-size: min(var(--page-width), 100dvh * 5 / 7);
+
+  /* Fill the viewport and center the poster in it. On narrow
+     screens the poster is shorter than the screen; on wide ones it
+     is already full height, so this changes nothing there. */
+  display: grid;
+  align-content: center;
+  min-block-size: 100dvh;
+}
+
+.poster {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 716 / 1008;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #daddcf;
+  color: #10141d;
+  font-family: "Akzidenz Grotesk", Helvetica, sans-serif;
+}
+
+.information {
+  position: absolute;
+  inset: 8.5cqw 5cqw auto;
+  display: grid;
+  grid-template-columns: 34% 16% 1fr;
+  column-gap: 7cqw;
+  align-items: end;
+  z-index: 1;
+}
+
+.information h1 {
+  margin: 0;
+  font-size: 3.9cqw;
+  font-weight: 700;
+  line-height: 1.22;
+  text-align: right;
+}
+
+.date,
+.venue {
+  font-size: 2.1cqw;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+
+.glyph {
+  position: absolute;
+  font-weight: 700;
+  line-height: 1;
+  mix-blend-mode: multiply;
+}
+
+.glyph-c {
+  color: #009fbe;
+  font-size: 125cqw;
+  left: -2cqw;
+  bottom: -22cqw;
+}
+
+.glyph-h {
+  color: #d71920;
+  font-size: 125cqw;
+  left: 15cqw;
+  bottom: -22cqw;
+}
+
+.glyph-3 {
+  color: #7b686f;
+  font-size: 120cqw;
+  left: 35cqw;
+  bottom: -20cqw;
+}

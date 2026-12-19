@@ -1,0 +1,94 @@
+/* Styles for this page, built only from the system's tokens, so a
+   config save restyles them. */
+:root {
+  --poster-black: #050514;
+  --poster-white: #dfe2d6;
+  --poster-magenta: #a01d83;
+}
+
+body {
+  --background: oklch(from var(--color-white) calc(l + 0.15) c h);
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+
+.center-page {
+  max-inline-size: min(var(--page-width), 100dvh * 5 / 7);
+
+  /* Fill the viewport and center the poster in it. On narrow
+     screens the poster is shorter than the screen; on wide ones it
+     is already full height, so this changes nothing there. */
+  display: grid;
+  align-content: center;
+  min-block-size: 100dvh;
+}
+
+.poster {
+  container-type: inline-size;
+
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  overflow: hidden;
+
+  background: var(--poster-black);
+  color: var(--poster-white);
+}
+
+.event-details {
+  display: grid;
+  grid-template-columns: 33% 41% 26%;
+
+  box-sizing: border-box;
+  height: 26.25cqw;
+  margin-block-start: 3.9cqw;
+  padding: 1.5cqw 3.75cqw;
+
+  border-block: 0.35cqw solid var(--poster-white);
+
+  font-size: 2cqw;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.event-details p {
+  margin: 0;
+}
+
+.band-name {
+  margin: 0;
+  padding: 0.8cqw 3.35cqw 2.6cqw;
+
+  font-size: 6.6cqw;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.arrow-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2.4cqw;
+}
+
+.arrow {
+  aspect-ratio: 1;
+
+  background: var(--poster-magenta);
+
+  clip-path: polygon(
+    0% 24%,
+    27% 24%,
+    27% 54%,
+    81% 0%,
+    100% 19%,
+    46% 73%,
+    76% 73%,
+    76% 100%,
+    0% 100%
+  );
+}
+
+.arrow:nth-child(5n + 6):nth-child(-n + 31) {
+  background: var(--poster-white);
+}

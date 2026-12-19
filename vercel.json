@@ -1,0 +1,149 @@
+{
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/blur/",
+      "destination": "/blur/dist/index.html"
+    },
+    {
+      "source": "/blur/:path+/",
+      "destination": "/blur/dist/:path+/index.html"
+    },
+    {
+      "source": "/blur/:path*",
+      "destination": "/blur/dist/:path*"
+    },
+    {
+      "source": "/bowie/",
+      "destination": "/bowie/dist/index.html"
+    },
+    {
+      "source": "/bowie/:path+/",
+      "destination": "/bowie/dist/:path+/index.html"
+    },
+    {
+      "source": "/bowie/:path*",
+      "destination": "/bowie/dist/:path*"
+    },
+    {
+      "source": "/buggy/",
+      "destination": "/buggy/dist/index.html"
+    },
+    {
+      "source": "/buggy/:path+/",
+      "destination": "/buggy/dist/:path+/index.html"
+    },
+    {
+      "source": "/buggy/:path*",
+      "destination": "/buggy/dist/:path*"
+    },
+    {
+      "source": "/carnival/",
+      "destination": "/carnival/dist/index.html"
+    },
+    {
+      "source": "/carnival/:path+/",
+      "destination": "/carnival/dist/:path+/index.html"
+    },
+    {
+      "source": "/carnival/:path*",
+      "destination": "/carnival/dist/:path*"
+    },
+    {
+      "source": "/ch3/",
+      "destination": "/ch3/dist/index.html"
+    },
+    {
+      "source": "/ch3/:path+/",
+      "destination": "/ch3/dist/:path+/index.html"
+    },
+    {
+      "source": "/ch3/:path*",
+      "destination": "/ch3/dist/:path*"
+    },
+    {
+      "source": "/dickies/",
+      "destination": "/dickies/dist/index.html"
+    },
+    {
+      "source": "/dickies/:path+/",
+      "destination": "/dickies/dist/:path+/index.html"
+    },
+    {
+      "source": "/dickies/:path*",
+      "destination": "/dickies/dist/:path*"
+    },
+    {
+      "source": "/ledger/",
+      "destination": "/ledger/dist/index.html"
+    },
+    {
+      "source": "/ledger/:path+/",
+      "destination": "/ledger/dist/:path+/index.html"
+    },
+    {
+      "source": "/ledger/:path*",
+      "destination": "/ledger/dist/:path*"
+    },
+    {
+      "source": "/public_enemy/",
+      "destination": "/public_enemy/dist/index.html"
+    },
+    {
+      "source": "/public_enemy/:path+/",
+      "destination": "/public_enemy/dist/:path+/index.html"
+    },
+    {
+      "source": "/public_enemy/:path*",
+      "destination": "/public_enemy/dist/:path*"
+    },
+    {
+      "source": "/ramones/",
+      "destination": "/ramones/dist/index.html"
+    },
+    {
+      "source": "/ramones/:path+/",
+      "destination": "/ramones/dist/:path+/index.html"
+    },
+    {
+      "source": "/ramones/:path*",
+      "destination": "/ramones/dist/:path*"
+    },
+    {
+      "source": "/replacements/",
+      "destination": "/replacements/dist/index.html"
+    },
+    {
+      "source": "/replacements/:path+/",
+      "destination": "/replacements/dist/:path+/index.html"
+    },
+    {
+      "source": "/replacements/:path*",
+      "destination": "/replacements/dist/:path*"
+    },
+    {
+      "source": "/velvet_underground/",
+      "destination": "/velvet_underground/dist/index.html"
+    },
+    {
+      "source": "/velvet_underground/:path+/",
+      "destination": "/velvet_underground/dist/:path+/index.html"
+    },
+    {
+      "source": "/velvet_underground/:path*",
+      "destination": "/velvet_underground/dist/:path*"
+    },
+    {
+      "source": "/verdant/",
+      "destination": "/verdant/dist/index.html"
+    },
+    {
+      "source": "/verdant/:path+/",
+      "destination": "/verdant/dist/:path+/index.html"
+    },
+    {
+      "source": "/verdant/:path*",
+      "destination": "/verdant/dist/:path*"
+    }
+  ]
+}

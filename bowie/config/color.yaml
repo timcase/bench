@@ -1,0 +1,29 @@
+colors:
+  - charcoal: "#292728"
+  - indigo: "#2C2775"
+  - cyan: "#009DBF"
+  - magenta: "#CF0076"
+  - emerald: "#00803D"
+  - mustard: "#D3B000"
+  - crimson: "#C9151C"
+
+white: "#D8DFD0"
+black: "#090B18"
+
+roles:
+  artwork-charcoal: charcoal fixed
+  artwork-indigo: indigo fixed
+  artwork-cyan: cyan fixed
+  artwork-magenta: magenta fixed
+  artwork-emerald: emerald fixed
+  artwork-mustard: mustard fixed
+  artwork-crimson: crimson fixed
+
+categories:
+  - indigo
+  - cyan
+  - magenta
+  - emerald
+  - mustard
+  - crimson
+  - charcoal

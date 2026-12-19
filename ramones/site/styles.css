@@ -1,0 +1,115 @@
+/* Styles for this page, built only from the system's tokens, so a
+   config save restyles them. */
+
+body {
+  --background: #f5f4eb;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+.center-page-0 {
+  max-inline-size: min(var(--page-width), 100dvh * 5 / 7);
+  padding-inline: 0;
+
+  /* Fill the viewport and center the poster in it. On narrow
+     screens the poster is shorter than the screen; on wide ones it
+     is already full height, so this changes nothing there. */
+  display: grid;
+  align-content: center;
+  min-block-size: 100dvh;
+}
+
+.poster {
+  --orange: #f2531b;
+  --black: #050513;
+  --cream: #e5e1cb;
+
+  aspect-ratio: 5 / 7;
+  container-type: inline-size;
+
+  display: grid;
+  grid-template-rows: 18fr 11fr 71fr;
+
+  background: var(--orange);
+  color: var(--black);
+  font-family: var(--font-neo-grotesque);
+  overflow: hidden;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 38cqw 1fr;
+  padding: 5.5cqw 3.6cqw 0;
+
+  font-size: 2cqw;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.artists {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  align-self: end;
+
+  padding-inline: 2.8cqw;
+  padding-bottom: 1.5cqw;
+  color: var(--cream);
+}
+
+.artists h1 {
+  margin: 0;
+  font-size: 12cqw;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.artists p {
+  margin: 0;
+  font-size: 4.2cqw;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.graphic {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  background: var(--orange);
+}
+
+.graphic {
+  --columns: 8;
+  --rows: 8;
+  --thickness: 70%;
+  --offset: 20%;
+
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+
+  aspect-ratio: 1;
+  background: #f2531b;
+}
+
+.cell {
+  position: relative;
+  overflow: hidden;
+}
+
+.cell::before {
+  content: "";
+  position: absolute;
+
+  width: 400%;
+  height: var(--thickness);
+
+  top: calc(50% + var(--offset));
+  left: 50%;
+
+  background: #050513;
+
+  transform: translate(-50%, -50%) rotate(var(--angle));
+}

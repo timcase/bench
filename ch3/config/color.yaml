@@ -1,0 +1,14 @@
+colors:
+  - vermilion: "#D71920"
+  - cyan: "#009FBE"
+  - mauve: "#7B686F"
+
+white: "#DADDCF"
+black: "#10141D"
+
+roles:
+  primary: vermilion fixed
+  secondary: cyan fixed
+  tertiary: mauve fixed
+
+categories: [vermilion, cyan, mauve]

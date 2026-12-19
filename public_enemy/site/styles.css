@@ -1,0 +1,129 @@
+/* Styles for this page, built only from the system's tokens, so a
+   config save restyles them. */
+
+:root {
+  --yellow: #ffd600;
+  --green: #008e45;
+  --red: #dc1725;
+  --black: #111111;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #222;
+}
+
+.poster {
+  container-type: inline-size;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: min(100vw, calc(100dvh * 5 / 7));
+  aspect-ratio: 5 / 7;
+
+  background: var(--yellow);
+  color: var(--black);
+
+  font-family: "Akzidenz Grotesk", "Helvetica Neue", Helvetica, sans-serif;
+}
+
+/* Artwork */
+
+.artwork {
+  position: relative;
+  height: 92.6cqw;
+  margin: 3.7cqw 0 0;
+}
+
+/* Concentric squares */
+
+.artwork::before {
+  content: "";
+  position: absolute;
+
+  width: 13.4cqw;
+  aspect-ratio: 1;
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background: var(--green);
+
+  box-shadow:
+    0 0 0 4.6cqw var(--yellow),
+    0 0 0 9.9cqw var(--green),
+    0 0 0 14.5cqw var(--yellow),
+    0 0 0 19.8cqw var(--green),
+    0 0 0 24.4cqw var(--yellow),
+    0 0 0 29.7cqw var(--green),
+    0 0 0 34.3cqw var(--yellow),
+    0 0 0 39.6cqw var(--green);
+}
+
+/* Concentric circles */
+
+.artwork::after {
+  content: "";
+  position: absolute;
+
+  width: 92.6cqw;
+  aspect-ratio: 1;
+
+  top: 50%;
+  left: 81.4%;
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: repeating-radial-gradient(
+    circle at center,
+    var(--red) 0 6.7cqw,
+    transparent 6.7cqw 11.3cqw,
+    var(--red) 11.3cqw 16.6cqw,
+    transparent 16.6cqw 21.2cqw,
+    var(--red) 21.2cqw 26.5cqw,
+    transparent 26.5cqw 31.1cqw,
+    var(--red) 31.1cqw 36.4cqw,
+    transparent 36.4cqw 41cqw,
+    var(--red) 41cqw 46.3cqw
+  );
+
+  mix-blend-mode: multiply;
+}
+
+/* Artist */
+
+.artist {
+  margin: 1cqw 3.7cqw 0;
+
+  font-size: 8.8cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+/* Event details */
+
+.details {
+  position: absolute;
+  bottom: 3.7cqw;
+  left: 3.7cqw;
+  right: 3.7cqw;
+
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.15fr;
+
+  font-size: 2cqw;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.details > :last-child {
+  text-align: right;
+}

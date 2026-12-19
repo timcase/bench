@@ -1,0 +1,10 @@
+colors:
+  - magenta: "#A01D83"
+
+white: "#DFE2D6"
+black: "#050514"
+
+roles:
+  primary: magenta fixed
+
+categories: [magenta]

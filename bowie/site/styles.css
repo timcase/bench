@@ -1,0 +1,113 @@
+/* Styles for this page, built only from the system's tokens, so a
+   config save restyles them. */
+
+:root {
+  --indigo: #2c2775;
+  --cyan: #009dbf;
+  --magenta: #cf0076;
+  --green: #00803d;
+  --yellow: #d3b000;
+  --red: #c9151c;
+  --charcoal: #292728;
+  --paper: #d8dfd0;
+  --ink: #090b18;
+}
+
+body {
+  --background: #f2f5f0;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+
+.poster {
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  /* On screens taller than 5:7 (phones), stretch to the bottom of the
+     viewport; the information panel takes up the extra height. */
+  min-block-size: 100dvh;
+  container-type: inline-size;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Akzidenz Grotesk", Arial, sans-serif;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.center {
+  box-sizing: content-box;
+  margin-inline: auto;
+  /* Cap the width by the viewport height too, so the 5:7 poster
+     always fits on screen without scrolling. */
+  max-inline-size: min(var(--page-width), 100dvh * 5 / 7);
+}
+
+.artwork {
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+}
+
+.indigo {
+  background: var(--indigo);
+  grid-area: 1 / 1 / 2 / 2;
+}
+
+.cyan {
+  background: var(--cyan);
+  grid-area: 1 / 2 / 2 / 5;
+}
+
+.magenta {
+  background: var(--magenta);
+  grid-area: 2 / 1 / 5 / 2;
+}
+
+.yellow {
+  background: var(--yellow);
+  grid-area: 2 / 2 / 4 / 4;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.green {
+  background: var(--green);
+  grid-area: 1 / 4 / 4 / 5;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 33.333%);
+}
+
+.red {
+  background: var(--red);
+  grid-area: 4 / 1 / 5 / 4;
+  clip-path: polygon(33.333% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.charcoal {
+  background: var(--charcoal);
+  grid-area: 4 / 4 / 5 / 5;
+}
+
+.information {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 3.5cqw 3.5cqw;
+}
+
+.information h1 {
+  margin: 0;
+  font-size: 12.5cqw;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 4fr 5.3fr 2.8fr;
+  font-size: 2cqw;
+  font-weight: 700;
+  line-height: 1.3;
+}

@@ -1,0 +1,204 @@
+/* Styles for this page, built only from the system's tokens, so a
+   config save restyles them.
+
+   The poster is adaptive: rather than one layout stretching to fit,
+   it has three fixed layouts, each made for one class of screen, and
+   a breakpoint picks between them.
+
+     print   tablets and desktops: the original 716 × 1008 poster,
+             as large as the screen allows, on a dark wall
+     phone   portrait screens under 600px wide: the poster fills the
+             screen, and the details stack in two columns
+     banner  landscape screens under 600px tall: the details move to
+             a left column and the band name sits beside them
+
+   Within a layout, everything still scales with the poster's own
+   width (cqw), so each one keeps its proportions. */
+
+body {
+  margin: 0;
+  background: var(--color-black);
+  color: var(--text);
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+}
+
+.poster {
+  --poster-background: #00bfde;
+  --poster-foreground: #000112;
+  --poster-inset: 3.6cqw;
+  --trail-step: 2.1cqw;
+  --trail-count: 42;
+  --trail-opacity: 0.12;
+
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: var(--poster-background);
+  color: var(--poster-foreground);
+  font-family: "Berthold Akzidenz Grotesk", sans-serif;
+}
+
+/* Event details */
+
+.event-details {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  gap: 2cqw;
+  padding: var(--poster-inset);
+
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.event-price {
+  margin: 1.5cqw 0 0;
+}
+
+/* Display typography */
+
+.letterforms {
+  position: absolute;
+  left: var(--poster-inset);
+  right: var(--poster-inset);
+
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+
+  white-space: nowrap;
+}
+
+.band-name {
+  position: relative;
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+}
+
+/* Shared layer properties */
+
+.trail span,
+.lead span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Downward trail */
+
+.trail span {
+  transform: translateY(calc(var(--i) * var(--trail-step)));
+
+  opacity: calc(
+    var(--trail-opacity) * (1 - var(--i) / (var(--trail-count) + 1))
+  );
+}
+
+/* Upward trail */
+
+.lead span {
+  transform: translateY(calc(var(--i) * var(--trail-step) * -1));
+
+  opacity: 0.15;
+}
+
+/* Layout: print (the default) */
+
+.poster {
+  /* Fill the screen's height, unless that would be too wide. */
+  block-size: min(100dvh, 100vw * 1008 / 716);
+  aspect-ratio: 716 / 1008;
+}
+
+.event-details {
+  grid-template-columns: 1.05fr 1fr 0.9fr;
+  font-size: 2.1cqw;
+}
+
+.letterforms {
+  top: 21cqw;
+  font-size: 50cqw;
+}
+
+/* Layout: phone */
+
+@media (orientation: portrait) and (max-width: 599px) {
+  .stage {
+    display: block;
+  }
+
+  .poster {
+    --poster-inset: 6cqw;
+
+    inline-size: 100vw;
+    block-size: 100dvh;
+    aspect-ratio: auto;
+  }
+
+  .event-details {
+    grid-template-columns: 1fr 1fr;
+    gap: 5cqw 4cqw;
+    font-size: 3.9cqw;
+  }
+
+  .event-guests {
+    grid-column: 1 / -1;
+  }
+
+  .event-price {
+    margin-block-start: 2.5cqw;
+  }
+
+  .letterforms {
+    top: 56cqw;
+    font-size: 49cqw;
+  }
+}
+
+/* Tall phones: a longer step, so the trail still reaches the foot. */
+@media (orientation: portrait) and (max-width: 599px) and
+  (min-height: 740px) {
+  .poster {
+    --trail-step: 2.9cqw;
+  }
+}
+
+/* Layout: banner */
+
+@media (orientation: landscape) and (max-height: 599px) {
+  .stage {
+    display: block;
+  }
+
+  .poster {
+    --poster-inset: 4cqw;
+    --trail-step: 1.4cqw;
+
+    inline-size: 100vw;
+    block-size: 100dvh;
+    aspect-ratio: auto;
+  }
+
+  .event-details {
+    inline-size: 26cqw;
+    grid-template-columns: 1fr;
+    gap: 2.4cqw;
+    font-size: 1.9cqw;
+  }
+
+  .letterforms {
+    top: 5.5cqw;
+    left: 34cqw;
+    font-size: 33cqw;
+  }
+}

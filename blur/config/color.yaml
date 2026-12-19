@@ -1,0 +1,10 @@
+colors:
+  - cyan: "#00BFDE"
+
+white: "#FFFFFF"
+black: "#000112"
+
+roles:
+  primary: cyan fixed
+
+categories: [cyan]

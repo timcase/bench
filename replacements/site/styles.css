@@ -1,0 +1,113 @@
+/* Styles for this page, built only from the system's tokens, so a
+   config save restyles them. */
+:root {
+  --black: #000112;
+  --white: #dee2d7;
+  --cyan: #00a3e0;
+  --red: #ee1b24;
+  --yellow: #fed504;
+}
+
+body {
+  --background: oklch(from var(--white) calc(l + 0.15) c h);
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+
+.center-page {
+  max-inline-size: min(var(--page-width), 100dvh * 5 / 7);
+
+  /* Fill the viewport and center the poster in it. On narrow
+     screens the poster is shorter than the screen; on wide ones it
+     is already full height, so this changes nothing there. */
+  display: grid;
+  align-content: center;
+  min-block-size: 100dvh;
+}
+
+.poster {
+  container-type: inline-size;
+  aspect-ratio: 1 / 1.414;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--black);
+  color: var(--white);
+  font-family: "Akzidenz Grotesk", sans-serif;
+}
+
+.graphic {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  aspect-ratio: 1;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+}
+
+.white {
+  --fill: var(--white);
+}
+.cyan {
+  --fill: var(--cyan);
+}
+.red {
+  --fill: var(--red);
+}
+.yellow {
+  --fill: var(--yellow);
+}
+
+.triangle::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  background: var(--fill);
+
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.circle {
+  background: var(--fill);
+}
+
+.circle::before {
+  content: "";
+  width: 79%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--black);
+}
+
+.information {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2cqw 3.5cqw 3.5cqw;
+}
+
+.information h1 {
+  margin: 0;
+  font-size: 7.8cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+
+  font-size: 2.1cqw;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
